@@ -63,7 +63,8 @@ const getAllTickets = async (req, res) => {
     const countSql = `SELECT COUNT(*) as total FROM tickets WHERE ${whereClause}`;
     const countResult = await query(countSql, params);
     const total = countResult?.[0]?.total;
-    whereClause = whereClause.replaceAll("customer_id","t.customer_id");
+    whereClause = whereClause.replaceAll("customer_id","t.customer_id").replaceAll("status", "t.status");
+
     // Get paginated results with joined data
     const sql = `
       SELECT 

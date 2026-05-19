@@ -16,10 +16,10 @@ export const TechnicianDashboard = () => {
     const fetchTickets = async () => {
       try {
         setLoading(true);
-        const res = await ticketAPI.getAll({}, 100, 0);
+        const res = await ticketAPI.getAll({ technician_id: user.userId }, 100, 0);
         const allTickets = res.data.data;
 
-        // Group by status
+        // Group by status for the technician
         setTickets({
           pending: allTickets.filter((t) => t.status === 'pending'),
           inProgress: allTickets.filter((t) => t.status === 'in_progress'),
