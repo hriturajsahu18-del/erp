@@ -94,7 +94,7 @@ export const AdminDashboard = () => {
           />
           <DashboardCard
             title="Revenue"
-            value={`$${metrics.revenue.toFixed(2)}`}
+            value={`Rs.${metrics.revenue.toFixed(2)}`}
             icon={DollarSign}
             color="purple"
           />

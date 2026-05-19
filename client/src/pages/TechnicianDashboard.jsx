@@ -34,7 +34,7 @@ export const TechnicianDashboard = () => {
     };
 
     fetchTickets();
-  }, [toast]);
+  }, []);
 
   const handleStatusChange = async (ticketId, newStatus) => {
     try {

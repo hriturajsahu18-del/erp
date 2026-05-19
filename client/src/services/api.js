@@ -1,7 +1,7 @@
 // src/services/api.js - API Service Configuration and Clients
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+const API_BASE_URL = 'https://erp-1z29.onrender.com';
 
 // Create axios instance with default config
 const apiClient = axios.create({
@@ -254,7 +254,7 @@ export const invoiceAPI = {
   },
 
   updatePaymentStatus: async (id, payment_status) => {
-    const response = await apiClient.patch(`/invoices/${id}/payment-status`, { 
+    const response = await apiClient.put(`/invoices/${id}/payment-status`, { 
       payment_status 
     });
     return response;
